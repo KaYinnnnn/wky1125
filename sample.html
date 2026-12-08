@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tai Man Chan | Sample Student Website</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d8dee4;
+    --accent:#1f4e79; --accent-soft:#e8f0f8; --tag:#eef1f4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9198a1; --line:#30363d;
+      --accent:#79b8ff; --accent-soft:#1b2a3a; --tag:#21262d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .sample{background:#fff4d6;color:#5c4400;text-align:center;font-size:13px;padding:6px 16px}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{display:flex;gap:20px;align-items:center;overflow-x:auto;padding:12px 16px;max-width:1040px;margin:0 auto}
+  nav .brand{font-weight:700;color:var(--text);white-space:nowrap;margin-right:auto}
+  nav a{white-space:nowrap;font-size:15px}
+  .layout{max-width:1040px;margin:0 auto;padding:32px 16px;display:grid;grid-template-columns:240px 1fr;gap:48px}
+  aside{position:sticky;top:76px;align-self:start}
+  .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;margin-bottom:14px}
+  aside h2{margin:0;font-size:22px} aside p{margin:6px 0;color:var(--muted);font-size:14px}
+  aside ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px} aside li{margin:6px 0}
+  main section{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  main section:last-child{border-bottom:0}
+  h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+  h3.sec{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 16px}
+  .targets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .targets li{background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{border:1px solid var(--accent);padding:8px 16px;border-radius:6px;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--accent);color:var(--bg)}
+  .item{margin-bottom:22px} .item:last-child{margin-bottom:0}
+  .item-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+  .item h4{margin:0;font-size:17px} .when{color:var(--muted);font-size:14px}
+  .item .role{color:var(--muted);font-size:15px;margin:2px 0 6px}
+  .item ul{margin:6px 0 0;padding-left:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
+  .card h4{margin:0 0 6px;font-size:17px}
+  .card p{margin:0 0 10px;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .tags span{background:var(--tag);border-radius:4px;padding:2px 8px;font-size:12px;color:var(--muted)}
+  .card .links{margin-top:auto;font-size:14px;display:flex;gap:14px}
+  .ph{background:#fff4d6;color:#5c4400;padding:0 4px;border-radius:3px;font-size:.92em}
+  .skills{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;margin:0}
+  .skills dt{font-weight:600} .skills dd{margin:0}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid var(--line)}
+  @media (max-width:760px){
+    .layout{grid-template-columns:1fr;gap:24px;padding-top:24px}
+    aside{position:static;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .avatar{width:80px;height:80px;font-size:28px;margin:0}
+    aside ul{width:100%;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px} aside li{margin:0}
+    h1{font-size:28px}
+    .skills{grid-template-columns:1fr} .skills dd{margin-bottom:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="sample">Sample website for ACCT3112 students. The person, employers and all <span class="ph">[bracketed]</span> numbers are fictional placeholders.</div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Tai Man Chan</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#leadership">Leadership</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<div class="layout" id="top">
+  <!-- 1. Photo + short profile (sidebar, like Minimal Mistakes) -->
+  <aside>
+    <div class="avatar" aria-hidden="true">TC</div>
+    <div>
+      <h2>Tai Man Chan</h2>
+      <p>BBA (Accounting &amp; Finance)<br>The University of Hong Kong, 2027</p>
+      <p>Hong Kong</p>
+    </div>
+    <ul>
+      <li><a href="#">Résumé (PDF)</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#contact">Email</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <!-- 2 + 3. Hero line and buttons -->
+    <section>
+      <h1>Hi, I'm Tai Man.</h1>
+      <p class="lead">Final-year Accounting &amp; Finance student at HKU. I use R and SQL to turn financial data into clear answers for audit and investment decisions.</p>
+      <ul class="targets">
+        <li>Audit &amp; Assurance</li>
+        <li>Data Analytics</li>
+        <li>Corporate Finance</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="#">Download Résumé (PDF)</a>
+        <a class="btn" href="#">LinkedIn</a>
+        <a class="btn" href="#contact">Email Me</a>
+      </div>
+    </section>
+
+    <!-- 4. Experience -->
+    <section id="experience">
+      <h3 class="sec">Experience</h3>
+      <div class="item">
+        <div class="item-head"><h4>[Big Four firm], Audit Summer Analyst</h4><span class="when">June to August 2026</span></div>
+        <ul>
+          <li>Built an Excel and Power BI dashboard that cut monthly reporting time by <span class="ph">[X]%</span>.</li>
+          <li>Tested journal entries for <span class="ph">[N]</span> client accounts using data analytics procedures.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-head"><h4>[Local bank], Finance Intern</h4><span class="when">June to August 2025</span></div>
+        <ul>
+          <li>Reconciled <span class="ph">[N]+</span> loan records and documented exceptions for the credit team.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Projects (course work reframed as analysis) -->
+    <section id="projects">
+      <h3 class="sec">Projects</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>Analyzing Congressional Trading</h4>
+          <div class="tags"><span>R</span><span>tidyverse</span><span>ggplot2</span><span>event study</span></div>
+          <p>Do U.S. lawmakers' stock trades earn abnormal returns? I matched disclosed trades to stock returns and measured performance after each trade.</p>
+          <p><strong>Finding:</strong> <span class="ph">[one-sentence result]</span></p>
+          <div class="links"><a href="#">Live report</a><a href="#">Code on GitHub</a></div>
+        </article>
+        <article class="card">
+          <h4>Predicting Loan Default</h4>
+          <div class="tags"><span>R</span><span>glmnet</span><span>random forest</span></div>
+          <p>Which borrowers default? I compared logistic regression and random-forest models on peer-to-peer lending data.</p>
+          <p><strong>Finding:</strong> out-of-sample AUC of <span class="ph">[your result]</span></p>
+          <div class="links"><a href="#">Live report</a><a href="#">Code on GitHub</a></div>
+        </article>
+        <article class="card">
+          <h4>Detecting Earnings Management with Accruals</h4>
+          <div class="tags"><span>R</span><span>panel data</span><span>regression</span></div>
+          <p>Can accruals flag firms that manage earnings? I estimated discretionary accruals for U.S. public firms and studied the outliers.</p>
+          <p><strong>Finding:</strong> <span class="ph">[one-sentence result]</span></p>
+          <div class="links"><a href="#">Live report</a><a href="#">Code on GitHub</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Leadership -->
+    <section id="leadership">
+      <h3 class="sec">Leadership</h3>
+      <div class="item">
+        <div class="item-head"><h4>Vice President, [University society]</h4><span class="when">2025 to 2026</span></div>
+        <ul>
+          <li>Led a committee of <span class="ph">[N]</span> and organised events for <span class="ph">[N]</span> students.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-head"><h4>Finalist, [Case competition]</h4><span class="when">2025</span></div>
+      </div>
+    </section>
+
+    <!-- 7. Skills -->
+    <section id="skills">
+      <h3 class="sec">Skills</h3>
+      <dl class="skills">
+        <dt>Data &amp; coding</dt><dd>R (tidyverse, ggplot2, R Markdown), SQL, Python (basic), Git/GitHub</dd>
+        <dt>Tools</dt><dd>Excel (pivot tables, Power Query), Power BI</dd>
+        <dt>Languages</dt><dd>English, Cantonese, Mandarin</dd>
+      </dl>
+    </section>
+
+    <!-- 8. Contact -->
+    <section id="contact">
+      <h3 class="sec">Contact</h3>
+      <p>I'm looking for graduate roles starting in 2027. The fastest way to reach me is by email: <a href="#">name@example.com</a></p>
+    </section>
+  </main>
+</div>
+
+<footer>Built with GitHub Pages. Last updated <span class="ph">[month year]</span>.</footer>
+</body>
+</html>
